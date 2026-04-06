@@ -1,6 +1,9 @@
 import axios from 'axios';
 
-const API = axios.create({ baseURL: '/api' });
+// ✅ IMPORTANT FIX
+const API = axios.create({
+  baseURL: process.env.REACT_APP_API_URL + '/api'
+});
 
 // Users
 export const registerUser = (data) => API.post('/users/register', data);
