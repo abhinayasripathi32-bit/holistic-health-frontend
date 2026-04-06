@@ -15,8 +15,11 @@ export default function AiAssistant({ user }) {
   const [messages, setMessages] = useState([
     {
       role: 'bot',
-      text: "Hello " + (user?.fullName || user?.username) + "! 👋 I'm your AI Health Assistant.\n\nAsk me anything about fitness, nutrition, sleep, hydration, stress, or general wellness. I'm here to help!"
-    }
+      text:
+        "Hello " +
+        (user?.fullName || user?.username) +
+        "! 👋 I'm your AI Health Assistant.\n\nAsk me anything about fitness, nutrition, sleep, hydration, stress, or general wellness. I'm here to help!",
+    },
   ]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
@@ -30,27 +33,36 @@ export default function AiAssistant({ user }) {
     const question = text || input.trim();
     if (!question) return;
 
-    setMessages(prev => [...prev, { role: 'user', text: question }]);
+    setMessages((prev) => [...prev, { role: 'user', text: question }]);
     setInput('');
     setLoading(true);
 
     try {
-      const res = await fetch('http://localhost:8081/api/ai/chat', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: question })
-      });
+      const res = await fetch(
+        'https://holistic-health-backend.onrender.com/api/ai/chat',
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: question }),
+        }
+      );
 
       if (!res.ok) throw new Error('Server error');
 
       const data = await res.json();
-      const reply = data.reply || 'Sorry, I could not generate a response. Please try again.';
-      setMessages(prev => [...prev, { role: 'bot', text: reply }]);
+      const reply =
+        data.reply ||
+        'Sorry, I could not generate a response. Please try again.';
+      setMessages((prev) => [...prev, { role: 'bot', text: reply }]);
     } catch (err) {
-      setMessages(prev => [...prev, {
-        role: 'bot',
-        text: '⚠️ Unable to connect. Make sure Spring Boot backend is running on port 8081.'
-      }]);
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: 'bot',
+          text:
+            '⚠️ Unable to connect to server. Please try again in a few seconds.',
+        },
+      ]);
     }
 
     setLoading(false);
@@ -73,11 +85,18 @@ export default function AiAssistant({ user }) {
       </div>
 
       <div className="card" style={{ marginBottom: 16 }}>
-        <div style={{ fontSize: '0.85rem', color: 'var(--text-mid)', fontWeight: 600, marginBottom: 10 }}>
+        <div
+          style={{
+            fontSize: '0.85rem',
+            color: 'var(--text-mid)',
+            fontWeight: 600,
+            marginBottom: 10,
+          }}
+        >
           💡 Quick Questions — click to ask instantly
         </div>
         <div className="quick-btns">
-          {quickQuestions.map(q => (
+          {quickQuestions.map((q) => (
             <button
               key={q}
               className="quick-btn"
@@ -94,19 +113,27 @@ export default function AiAssistant({ user }) {
         <div className="chat-container">
           <div className="chat-messages">
             {messages.map((m, i) => (
-              <div key={i} className={"chat-msg " + m.role}>
+              <div key={i} className={'chat-msg ' + m.role}>
                 {m.role === 'bot' && (
-                  <span style={{
-                    fontWeight: 700,
-                    fontSize: '0.75rem',
-                    opacity: 0.75,
-                    display: 'block',
-                    marginBottom: 6
-                  }}>
+                  <span
+                    style={{
+                      fontWeight: 700,
+                      fontSize: '0.75rem',
+                      opacity: 0.75,
+                      display: 'block',
+                      marginBottom: 6,
+                    }}
+                  >
                     🤖 Health AI
                   </span>
                 )}
-                <div style={{ whiteSpace: 'pre-wrap', fontSize: '0.875rem', lineHeight: 1.6 }}>
+                <div
+                  style={{
+                    whiteSpace: 'pre-wrap',
+                    fontSize: '0.875rem',
+                    lineHeight: 1.6,
+                  }}
+                >
                   {m.text}
                 </div>
               </div>
@@ -114,25 +141,30 @@ export default function AiAssistant({ user }) {
 
             {loading && (
               <div className="chat-msg bot">
-                <span style={{
-                  fontWeight: 700,
-                  fontSize: '0.75rem',
-                  opacity: 0.75,
-                  display: 'block',
-                  marginBottom: 6
-                }}>
+                <span
+                  style={{
+                    fontWeight: 700,
+                    fontSize: '0.75rem',
+                    opacity: 0.75,
+                    display: 'block',
+                    marginBottom: 6,
+                  }}
+                >
                   🤖 Health AI
                 </span>
-                <span style={{ color: 'var(--text-light)' }}>⏳ Thinking...</span>
+                <span style={{ color: 'var(--text-light)' }}>
+                  ⏳ Thinking...
+                </span>
               </div>
             )}
+
             <div ref={bottomRef} />
           </div>
 
           <div className="chat-input-bar">
             <input
               value={input}
-              onChange={e => setInput(e.target.value)}
+              onChange={(e) => setInput(e.target.value)}
               onKeyDown={handleKey}
               placeholder="Ask me about health, fitness, nutrition, sleep..."
               disabled={loading}
@@ -147,15 +179,19 @@ export default function AiAssistant({ user }) {
           </div>
         </div>
 
-        <div style={{
-          marginTop: 12,
-          padding: '10px 14px',
-          background: 'var(--accent)',
-          borderRadius: 'var(--radius-sm)',
-          fontSize: '0.78rem',
-          color: 'var(--text-light)'
-        }}>
-          ⚕️ <strong>Disclaimer:</strong> This AI provides general wellness information only. Always consult a qualified healthcare professional for medical advice.
+        <div
+          style={{
+            marginTop: 12,
+            padding: '10px 14px',
+            background: 'var(--accent)',
+            borderRadius: 'var(--radius-sm)',
+            fontSize: '0.78rem',
+            color: 'var(--text-light)',
+          }}
+        >
+          ⚕️ <strong>Disclaimer:</strong> This AI provides general wellness
+          information only. Always consult a qualified healthcare professional
+          for medical advice.
         </div>
       </div>
     </div>
